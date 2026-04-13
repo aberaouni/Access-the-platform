@@ -1,0 +1,432 @@
+<!-- DÉBUT LANDING PAGE FLY - SYSTÈME.IO (VERSION FINALE) -->
+<style>
+  /* SCOPED CSS POUR SYSTEME.IO */
+  #fly-landing * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  #fly-landing {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  /* 3D Background (Spline) */
+  #fly-landing .spline-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  
+  #fly-landing .spline-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  
+  /* Content Wrapper */
+  #fly-landing .content-wrapper {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+  }
+  
+  /* Hero Section */
+  #fly-landing .hero {
+    text-align: center;
+    max-width: 1000px;
+    margin-bottom: 80px;
+    animation: fadeInUp 1s ease-out;
+  }
+  
+  #fly-landing .badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 50px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #D4AF37;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  #fly-landing h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 0%, #D4AF37 50%, #F59E0B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* SOUS-TITRE BLANC LUMINEUX */
+  #fly-landing .subtitle {
+    font-size: 1.3rem;
+    color: #ffffff; /* Blanc pur */
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3); /* Lueur légère */
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* BOUTON SCANNER (Votre code) */
+  #fly-landing .btn-wrapper {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  
+  #fly-landing .btn-scan {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 18px 40px;
+    background: transparent;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    color: rgba(0, 255, 0, 0.9);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+  
+  #fly-landing .btn-scan:hover {
+    border-color: rgba(0, 255, 0, 0.6);
+    color: rgba(0, 255, 0, 1);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  #fly-landing .scan-line {
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.4), transparent);
+    animation: scan 2s infinite ease-in-out;
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  
+  @keyframes scan {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+  }
+  
+  #fly-landing .spotlight-beam {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% -10%, rgba(0, 255, 0, 0.35), transparent 55%);
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity 0.25s ease-out;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  #fly-landing .btn-scan:hover .spotlight-beam {
+    opacity: 1;
+  }
+  
+  #fly-landing .btn-label {
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Scrolling Cards Section */
+  #fly-landing .cards-section {
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    position: relative;
+    padding: 40px 0;
+  }
+  
+  #fly-landing .cards-track {
+    display: flex;
+    gap: 30px;
+    animation: scrollCards 45s linear infinite;
+    width: fit-content;
+  }
+  
+  #fly-landing .cards-track:hover {
+    animation-play-state: paused;
+  }
+  
+  #fly-landing .card {
+    flex-shrink: 0;
+    width: 380px;
+    height: 220px;
+    background: rgba(10, 15, 30, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+  }
+  
+  #fly-landing .card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+  }
+  
+  #fly-landing .card-image {
+    width: 100%;
+    height: 55%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+    display: block;
+  }
+  
+  #fly-landing .card:hover .card-image {
+    opacity: 1;
+  }
+  
+  #fly-landing .card-content {
+    padding: 18px 20px;
+    height: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  #fly-landing .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #D4AF37;
+  }
+  
+  #fly-landing .card-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+  }
+  
+  @keyframes scrollCards {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @media (max-width: 768px) {
+    #fly-landing .card { width: 300px; height: 180px; }
+    #fly-landing .cards-track { gap: 20px; }
+    #fly-landing .cards-section { padding: 30px 0; }
+    #fly-landing .btn-scan { padding: 16px 30px; font-size: 0.8rem; }
+  }
+</style>
+
+<div id="fly-landing">
+  
+  <!-- 3D Animated Background -->
+  <div class="spline-container">
+    <iframe src="https://my.spline.design/aidatamodelinteraction-jipMLzxI5liMrspqcm4GRWTh" 
+            frameborder="0" 
+            width="100%" 
+            height="100%"
+            id="aura-spline"
+            title="3D Background">
+    </iframe>
+  </div>
+
+  <!-- Content Layer -->
+  <div class="content-wrapper">
+    
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="badge">ELITE MARITIME NETWORK</div>
+      <h1>Freelance Yachting<br>The Website Not to Miss</h1>
+      <p class="subtitle">
+        Silent Luxury. Surgical Precision. Discover the operational standard that secures your mission in the world's most exclusive maritime industry.
+      </p>
+      
+      <!-- SCANNER BUTTON -->
+      <div class="btn-wrapper">
+        <a href="https://www.freelanceyachting.com/" class="btn-scan">
+          <div class="spotlight-beam"></div>
+          <div class="scan-line"></div>
+          <span class="btn-label">ACCESS THE PLATFORM</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scrolling Cards Section -->
+    <div class="cards-section">
+      <div class="cards-track">
+        
+        <!-- CARD 1: Luxury Superyachts -->
+        <div class="card">
+          <img src="https://i.imgur.com/Vxqdmqi.jpeg" 
+               alt="Luxury Superyacht" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Luxury Superyachts</h3>
+            <p class="card-desc">Access the world's most prestigious 80m+ vessels</p>
+          </div>
+        </div>
+
+        <!-- CARD 2: Global Navigation -->
+        <div class="card">
+          <img src="https://i.imgur.com/vAilOL8.jpeg" 
+               alt="Global Navigation" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Global Navigation</h3>
+            <p class="card-desc">196 countries monitored across all oceans</p>
+          </div>
+        </div>
+
+        <!-- CARD 3: Maritime Technology -->
+        <div class="card">
+          <img src="https://i.imgur.com/zEmurYh.jpeg" 
+               alt="Maritime Technology" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Maritime Technology</h3>
+            <p class="card-desc">Next-gen navigation and communication systems</p>
+          </div>
+        </div>
+
+        <!-- CARD 4: Elite Crew -->
+        <div class="card">
+          <img src="https://i.imgur.com/16dqwp0.jpeg" 
+               alt="Elite Crew" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Elite Crew Network</h3>
+            <p class="card-desc">Join the top 1% of maritime professionals</p>
+          </div>
+        </div>
+
+        <!-- CARD 5: Silent Luxury -->
+        <div class="card">
+          <img src="https://i.imgur.com/Eljad7Y.jpeg" 
+               alt="Silent Luxury" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Silent Luxury</h3>
+            <p class="card-desc">The most expensive asset is absolute silence</p>
+          </div>
+        </div>
+
+        <!-- CARD 6: Mediterranean Season -->
+        <div class="card">
+          <img src="https://i.imgur.com/Vxqdmqi.jpeg" 
+               alt="Mediterranean Season" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Mediterranean Season</h3>
+            <p class="card-desc">Strategic positioning for peak yachting months</p>
+          </div>
+        </div>
+
+        <!-- ===== DUPLICATE CARDS FOR INFINITE LOOP ===== -->
+        
+        <!-- Card 1 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/Vxqdmqi.jpeg" 
+               alt="Luxury Superyacht" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Luxury Superyachts</h3>
+            <p class="card-desc">Access the world's most prestigious 80m+ vessels</p>
+          </div>
+        </div>
+
+        <!-- Card 2 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/vAilOL8.jpeg" 
+               alt="Global Navigation" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Global Navigation</h3>
+            <p class="card-desc">196 countries monitored across all oceans</p>
+          </div>
+        </div>
+
+        <!-- Card 3 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/zEmurYh.jpeg" 
+               alt="Maritime Technology" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Maritime Technology</h3>
+            <p class="card-desc">Next-gen navigation and communication systems</p>
+          </div>
+        </div>
+
+        <!-- Card 4 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/16dqwp0.jpeg" 
+               alt="Elite Crew" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Elite Crew Network</h3>
+            <p class="card-desc">Join the top 1% of maritime professionals</p>
+          </div>
+        </div>
+
+        <!-- Card 5 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/Eljad7Y.jpeg" 
+               alt="Silent Luxury" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Silent Luxury</h3>
+            <p class="card-desc">The most expensive asset is absolute silence</p>
+          </div>
+        </div>
+
+        <!-- Card 6 Duplicate -->
+        <div class="card">
+          <img src="https://i.imgur.com/Vxqdmqi.jpeg" 
+               alt="Mediterranean Season" 
+               class="card-image">
+          <div class="card-content">
+            <h3 class="card-title">Mediterranean Season</h3>
+            <p class="card-desc">Strategic positioning for peak yachting months</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- FIN LANDING PAGE FLY -->
